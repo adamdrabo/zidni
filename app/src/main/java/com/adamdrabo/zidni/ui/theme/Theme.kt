@@ -1,58 +1,103 @@
 package com.adamdrabo.zidni.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+@Immutable
+data class ZidniColors(
+    val success: Color,
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+private val LightZidniColors = ZidniColors(success = LightSuccess)
+private val DarkZidniColors = ZidniColors(success = DarkSuccess)
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val LocalZidniColors = staticCompositionLocalOf { LightZidniColors }
+
+private val LightColorScheme = lightColorScheme(
+    primary = LightText,
+    onPrimary = LightBackground,
+    primaryContainer = LightText,
+    onPrimaryContainer = LightBackground,
+    secondary = Accent,
+    onSecondary = OnAccent,
+    secondaryContainer = Accent,
+    onSecondaryContainer = OnAccent,
+    tertiary = Accent,
+    onTertiary = OnAccent,
+    background = LightBackground,
+    onBackground = LightText,
+    surface = LightBackground,
+    onSurface = LightText,
+    surfaceVariant = LightBorder,
+    onSurfaceVariant = LightTextSecondary,
+    surfaceContainerLowest = LightCard,
+    surfaceContainerLow = LightCard,
+    surfaceContainer = LightCard,
+    surfaceContainerHigh = LightCard,
+    surfaceContainerHighest = LightCard,
+    outline = LightBorder,
+    outlineVariant = LightBorder,
+    error = LightError,
+    onError = LightCard,
+)
+
+private val DarkColorScheme = darkColorScheme(
+    primary = DarkText,
+    onPrimary = DarkBackground,
+    primaryContainer = DarkText,
+    onPrimaryContainer = DarkBackground,
+    secondary = Accent,
+    onSecondary = OnAccent,
+    secondaryContainer = Accent,
+    onSecondaryContainer = OnAccent,
+    tertiary = Accent,
+    onTertiary = OnAccent,
+    background = DarkBackground,
+    onBackground = DarkText,
+    surface = DarkBackground,
+    onSurface = DarkText,
+    surfaceVariant = DarkBorder,
+    onSurfaceVariant = DarkTextSecondary,
+    surfaceContainerLowest = DarkCard,
+    surfaceContainerLow = DarkCard,
+    surfaceContainer = DarkCard,
+    surfaceContainerHigh = DarkCard,
+    surfaceContainerHighest = DarkCard,
+    outline = DarkBorder,
+    outlineVariant = DarkBorder,
+    error = DarkError,
+    onError = DarkBackground,
 )
 
 @Composable
 fun ZidniTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
-    content: @Composable () -> Unit
+    content: @Composable () -> Unit,
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
+    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+    val zidniColors = if (darkTheme) DarkZidniColors else LightZidniColors
 
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
+    CompositionLocalProvider(LocalZidniColors provides zidniColors) {
+        MaterialTheme(
+            colorScheme = colorScheme,
+            typography = Typography,
+            shapes = Shapes,
+            content = content,
+        )
     }
+}
 
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
-        content = content
-    )
+object ZidniTheme {
+    val colors: ZidniColors
+        @Composable
+        @ReadOnlyComposable
+        get() = LocalZidniColors.current
 }
