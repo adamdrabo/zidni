@@ -14,10 +14,24 @@ import androidx.compose.ui.graphics.Color
 @Immutable
 data class ZidniColors(
     val success: Color,
+    val tabBar: Color,
+    val tabBarBorder: Color,
+    val tabBarContent: Color,
 )
 
-private val LightZidniColors = ZidniColors(success = LightSuccess)
-private val DarkZidniColors = ZidniColors(success = DarkSuccess)
+private val LightZidniColors = ZidniColors(
+    success = LightSuccess,
+    tabBar = LightText,
+    tabBarBorder = Color.Transparent,
+    tabBarContent = DarkTextSecondary,
+)
+
+private val DarkZidniColors = ZidniColors(
+    success = DarkSuccess,
+    tabBar = DarkCard,
+    tabBarBorder = DarkBorder,
+    tabBarContent = DarkTextSecondary,
+)
 
 private val LocalZidniColors = staticCompositionLocalOf { LightZidniColors }
 
